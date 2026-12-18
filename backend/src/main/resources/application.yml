@@ -1,0 +1,19 @@
+server:
+  port: ${PORT:8082}
+
+spring:
+  application:
+    name: pulsewatch-backend
+  datasource:
+    url: jdbc:h2:file:./data/pulsewatchdb;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+pulsewatch:
+  webhook-secret: ${PULSEWATCH_WEBHOOK_SECRET:pulsewatch-hmac-dev-secret-2026}
+  check-interval-ms: ${PULSEWATCH_INTERVAL_MS:30000}

@@ -1,0 +1,50 @@
+1
+00:00:00,400 --> 00:00:08,776
+Meet PulseWatch, a full-stack API uptime monitor and
+public status page built with Java 21, Spring Boot 3, and
+React.
+
+2
+00:00:09,026 --> 00:00:15,722
+Each service tracks its last 30 health checks, live uptime
+percentage, and an interactive response-time latency
+chart.
+
+3
+00:00:15,972 --> 00:00:25,116
+Let's add a new endpoint called Payments API with a 500
+millisecond degraded threshold and an HMAC-SHA256 alert
+webhook.
+
+4
+00:00:25,366 --> 00:00:31,150
+As soon as it's created, PulseWatch runs an immediate
+health check and confirms the service is online.
+
+5
+00:00:31,400 --> 00:00:38,480
+Now we simulate high latency above the threshold. Payments
+API immediately shifts to Degraded and opens an incident.
+
+6
+00:00:38,730 --> 00:00:47,058
+Next, we trigger an HTTP 500 outage. PulseWatch marks the
+service Down, logs the incident, and dispatches a signed
+webhook.
+
+7
+00:00:47,308 --> 00:00:53,380
+Switching to the customer-facing Public Status Page, users
+immediately see a live Major Service Outage banner.
+
+8
+00:00:54,200 --> 00:01:01,472
+Once the endpoint recovers, PulseWatch marks it Online,
+automatically resolves the incident, and fires a recovery
+alert.
+
+9
+00:01:04,800 --> 00:01:11,328
+Back on the Public Status Page, all systems return to
+operational — giving teams real-time observability end to
+end.
